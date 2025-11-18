@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Noor!</title>
+<style>
+body {
+  background: #fff2f6;
+  margin: 0;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  overflow: hidden;
+}
+.birthday-card {
+  width: 450px;
+  margin: 95px auto 0 auto;
+  background: #ffffffcc;
+  border-radius: 18px;
+  box-shadow: 0 7px 40px rgba(180,40,120,0.16);
+  text-align: center;
+  padding: 55px 20px 70px 20px;
+  position: relative;
+  z-index: 2;
+}
+h1 {
+  font-size: 2.7em;
+  color: #ff4081;
+  margin: 0;
+  animation: fade-in 1.4s cubic-bezier(.44,.63,.39,.89) both;
+}
+.wish-message {
+  font-size: 1.16em;
+  color: #4d244f;
+  margin-top: 22px;
+  animation: fade-in 2s .6s cubic-bezier(.44,.63,.39,.89) both;
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(50px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+/* Cake design */
+.cake {
+  margin: 38px auto 0 auto;
+  width: 125px;
+  height: 108px;
+  position: relative;
+  z-index: 1;
+}
+.cake-base {
+  width: 122px; height: 41px;
+  background: linear-gradient(90deg, #ffe3e2 60%, #ffb8b8 100%);
+  border-radius: 0 0 38px 38px;
+  box-shadow: 0 3px 12px 2px #ffdde6bb;
+  position: absolute; bottom: 0; left: 0;
+  border: 2px solid #fc82a9;
+  z-index: 1;
+}
+.cake-layer {
+  width: 104px; height: 27px;
+  background: linear-gradient(90deg,#ffd6e1 60%, #fc82a9 100%);
+  border-radius: 0 0 26px 26px;
+  position: absolute; bottom: 36px; left: 10px;
+  border: 1.5px solid #fc82a9;
+  z-index: 2;
+}
+.cake-cream {
+  width: 74px; height: 17px;
+  background: linear-gradient(90deg,#fff0e4 60%, #fcfaf6 100%);
+  border-radius: 26px 26px 14px 14px / 20px 20px 14px 14px;
+  position: absolute; bottom: 65px; left: 25px;
+  border: 1.2px solid #fc82a9;
+  z-index: 3;
+}
+.candle {
+  width: 11px; height: 37px;
+  background: #88bbf7;
+  border-radius: 5px;
+  position: absolute;
+  left: 57px;
+  bottom: 82px;
+  border: 1.2px solid #558cf6;
+  z-index: 10;
+}
+.candle-flame {
+  position: absolute;
+  left: 60px;
+  bottom: 115px;
+  width: 13px;
+  height: 13px;
+  background: radial-gradient(circle at 6px 8px, #ffe047 69%, #ffac47 100%);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: flame-flicker 1.6s .7s forwards infinite;
+  box-shadow: 0 0 20px 7px #ffe04788;
+  z-index: 12;
+}
+@keyframes flame-flicker {
+  0%, 100% { opacity: 0.7; transform: scale(0.96);}
+  25%      { opacity: 1; transform: scale(1.20);}
+  40%      { opacity: 0.92;}
+  60%      { opacity: 0.50;}
+}
+/* Balloon styles */
+.balloon {
+  position: absolute;
+  width: 44px; height: 63px;
+  border-radius: 54% 54% 50% 50% / 67% 67% 47% 47%;
+  z-index: 1;
+  animation: balloon-float 12s linear infinite;
+}
+.balloon .string {
+  position: absolute;
+  left: 20px;
+  top: 63px;
+  width: 2px;
+  height: 48px;
+  background: #aaa;
+  border-radius: 0 0 10px 10px;
+  opacity: .6;
+}
+@keyframes balloon-float {
+  0% { bottom: -80px; opacity:1; }
+  100% { bottom: 110vh; opacity:0.3; }
+}
+.balloon.blue {background: radial-gradient(circle at 22px 22px, #b2cef3 65%, #558cf6 100%);}
+.balloon.yellow {background: radial-gradient(circle at 18px 19px, #fffab7 56%, #ffe047 100%);}
+.balloon.pink {background: radial-gradient(circle at 15px 15px, #ffd1ea 65%, #fc72b1 100%);}
+.balloon.purple {background: radial-gradient(circle at 20px 22px, #f5e1ff 52%, #ab74fc 100%);}
+.balloon.green {background: radial-gradient(circle at 21px 24px, #beffe2 54%, #38e996 100%);}
+.balloon.red {background: radial-gradient(circle at 15px 15px, #ffd1d1 70%, #ff4d4d 100%);}
+.balloon.orange {background: radial-gradient(circle at 15px 15px, #fff2cc 70%, #ffbe76 100%);}
+.balloon.violet {background: radial-gradient(circle at 20px 15px, #eed2fa 70%, #bc59ff 100%);}
+/* Popup styles */
+.popup-bg {
+  display: none;
+  position: fixed;
+  left:0; top:0; width: 100vw; height:100vh;
+  background: rgba(220,90,160,0.10);
+  z-index: 1000;
+}
+.popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  background: #fff4fc;
+  border-radius: 16px;
+  box-shadow: 0 8px 44px rgba(180,40,120,.11);
+  padding: 38px 28px 48px 28px;
+  z-index: 999;
+  min-width: 340px;
+}
+.popup h2 {
+  color: #ff4081; font-size:2em; margin-bottom:16px;
+}
+.popup .popup-message {
+  color: #674276; font-size:1.15em; margin-bottom: 20px;
+}
+.popup .close-btn {
+  background: #ff4081;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 1em;
+  cursor: pointer;
+  margin-top: 12px;
+}
+/* Sparkle effect for popup */
+.popup-sparkle {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  width: 180px;
+  height: 60px;
+  pointer-events: none;
+  transform: translate(-50%,0);
+  z-index: 1001;
+}
+.spark {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe047 90%, #ffc7ee 100%);
+  opacity: 0.84;
+  box-shadow: 0 0 14px 5px #fffde6;
+  animation: spark-blink 2.3s infinite;
+}
+.s1 {left:23px;top:14px;animation-delay:0s;}
+.s2 {left:90px;top:9px;animation-delay:1.1s;}
+.s3 {left:132px;top:29px;animation-delay:.7s;}
+.s4 {left:60px;top:38px;animation-delay:1.4s;}
+.s5 {left:130px;top:53px;animation-delay:1.8s;}
+.s6 {left:38px;top:40px;animation-delay:.5s;}
+@keyframes spark-blink {
+  0%,100% { opacity: 0.84;}
+  25% {opacity: .5;}
+  50% {opacity: 1; transform: scale(1.2);}
+  75% {opacity: 0.1;}
+}
+.show-btn {
+  margin-top: 18px;
+  background: #ffd6e1;
+  color: #4d244f;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 32px;
+  font-size: 1.11em;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(180,40,120,.13);
+}
+</style>
+</head>
+<body>
+<!-- Balloons all over the screen -->
+<script>
+const colors = ['blue','yellow','pink','purple','green','red','orange','violet'];
+for(let i=0; i<25; i++) {
+  let div = document.createElement('div');
+  let color = colors[Math.floor(Math.random()*colors.length)];
+  div.className = 'balloon '+color;
+  let left = Math.random()*(window.innerWidth-60)+10;
+  let animDelay = Math.random()*7;
+  div.style.left = left+'px';
+  div.style.bottom = '-90px';
+  div.style.animationDelay = animDelay+'s';
+  div.innerHTML = '<div class="string"></div>';
+  document.body.appendChild(div);
+}
+</script>
+<!-- Birthday Card -->
+<div class="birthday-card">
+  <h1>Happy Birthday Noor!</h1>
+  <div class="cake">
+    <div class="cake-base"></div>
+    <div class="cake-layer"></div>
+    <div class="cake-cream"></div>
+    <div class="candle"></div>
+    <div class="candle-flame"></div>
+  </div>
+  <div class="wish-message">
+    Wishing you joy, laughter, and sweet moments.<br>
+    May every sparkle and every balloon lift your spirits.<br>
+    May your year be layered with happiness as this cake!<br>
+    Happy Birthday Noor!
+  </div>
+  <button class="show-btn" onclick="showPopup()">Show Surprise!</button>
+</div>
+<!-- Popup modal -->
+<div class="popup-bg" id="popup-bg">
+  <div class="popup">
+    <div class="popup-sparkle">
+      <div class="spark s1"></div>
+      <div class="spark s2"></div>
+      <div class="spark s3"></div>
+      <div class="spark s4"></div>
+      <div class="spark s5"></div>
+      <div class="spark s6"></div>
+    </div>
+    <img src="noor.jpg.jpg"
+      alt="Birthday Pic"
+      style="width:140px;margin:10px 0 12px 0; border-radius:13px; box-shadow:0 2px 16px #eee;">
+    <h2>Surprise, Noor!</h2>
+    <div class="popup-message">
+      May your day be as dazzling<br>
+      as these sparkles, and the next year even brighter!<br>
+      Enjoy your celebration!
+    </div>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+<script>
+function showPopup() {
+  document.getElementById('popup-bg').style.display='block';
+}
+function closePopup() {
+  document.getElementById('popup-bg').style.display='none';
+}
+</script>
+</body>
+</html>
